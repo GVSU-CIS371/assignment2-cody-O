@@ -66,28 +66,69 @@ function applyCream(input: HTMLInputElement): void {
 }
 
 function applySyrup(input: HTMLInputElement): void {
-  // TODO: implement this function
+  const syrupElements = document.getElementsByClassName("syrup");
+
+  if (syrupElements.length === 0) return;
+
+  const syrupDiv = syrupElements[0] as HTMLDivElement;
+
+  const color = syrups[input.value];
+  if (!color) return;
+
+  syrupDiv.style.setProperty("--syrup-color", color);
 }
 
 function setupSyrupListeners(): void {
-  // TODO: implement this function
+  const syrupRadios = document.getElementsByName('syrup');
+  if (syrupRadios.length === 0) return;
+
+  for (const radio of syrupRadios) {
+    const radioElement = radio as HTMLInputElement;
+    radioElement.addEventListener("change", (event) => {
+      applySyrup(radioElement)
+    });
+  }
 }
 
 setupSyrupListeners();
 
 function setupCreamListeners(): void {
-  // TODO: implement this function
+  const creamRadios = document.getElementsByName('cream');
+  if (creamRadios.length === 0) return;
+
+  for (const radio of creamRadios) {
+    const radioElement = radio as HTMLInputElement;
+    radioElement.addEventListener("change", (event) => {
+      applyCream(radioElement)
+    });
+  }
 }
 setupCreamListeners();
 
 function setupTemperatureListeners(): void {
-  // TODO: implement this function
+  const temperatureRadios = document.getElementsByName('temperature');
+  if (temperatureRadios.length === 0) return;
+
+  for (const radio of temperatureRadios) {
+    const radioElement = radio as HTMLInputElement;
+    radioElement.addEventListener("change", (event) => {
+      applyTemperature(radioElement)
+    });
+  }
 }
 
 setupTemperatureListeners();
 
 function setupBaseListeners(): void {
-  // TODO: implement this function
+  const baseRadios = document.getElementsByName('base');
+  if (baseRadios.length === 0) return;
+
+  for (const radio of baseRadios) {
+    const radioElement = radio as HTMLInputElement;
+    radioElement.addEventListener("change", (event) => {
+      applyBase(radioElement)
+    });
+  }
 }
 
 setupBaseListeners();
